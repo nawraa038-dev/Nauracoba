@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayo Menari! 💃🕺</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dance: '#FF2E63',
+                        yes: '#08D9D6',
+                        no: '#FF4A4A',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+            .btn-shadow { box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+        }
+    </style>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFECEF 0%, #FFF5E4 100%);
+            overflow: hidden;
+        }
+        .music-note {
+            position: absolute;
+            pointer-events: none;
+            animation: fall linear forwards;
+            color: #FF2E63;
+            font-size: 24px;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center font-sans">
+
+    <div id="container" class="bg-white/80 backdrop-blur-md p-8 md:p-12 rounded-3xl text-center btn-shadow max-w-md mx-4 border border-white/50">
+        
+        <h1 id="question" class="text-[clamp(1.5rem,5vw,2.5rem)] font-bold text-dance mb-6 text-shadow">
+            Mau ikut menari? 💃
+        </h1>
+        <p class="text-gray-500 mb-10">Ayo gerak badan bareng! 🕺✨</p>
+
+        <div class="flex justify-center items-center gap-10 relative h-24">
+            <button id="yesBtn" class="bg-yes hover:bg-teal-400 text-white font-bold py-4 px-8 rounded-xl text-xl transition-all duration-300 transform hover:scale-105 btn-shadow">
+                YES 🎶
+            </button>
+
+            <button id="noBtn" class="bg-no hover:bg-red-500 text-white font-bold py-4 px-8 rounded-xl text-xl transition-all duration-300 absolute btn-shadow">
+                NO ❌
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+
+        // Kumpulan bujukan biar pilih YES
+        const messages = [
+            "Yah jangan gitu donk... 🥺",
+            "Seru lho menari bareng! 💃",
+            "Tombol NO nya ilang loh! 😆",
+            "Pikir lagi ya... 🥺👉👈",
+            "Ayo dong... sayang... 🥰",
+            "Gak bisa dipencet kok itu! 😜",
+            "PILIH YES AJA YUK! 🎉"
+        ];
+
+        let clickCount = 0;
+        let yesSize = 1;
+
+        // Event: Pas mouse dekatin tombol NO
+        noBtn.addEventListener('mouseover', () => {
+            // Pindah posisi sembarang
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // Ganti tulisan
+            question.innerText = messages[clickCount % messages.length];
+            clickCount++;
+
+            // Besarin tombol YES
+            yesSize += 0.2;
+            yesBtn.style.fontSize = `${yesSize}rem`;
+            yesBtn.style.padding = `${yesSize * 0.8}rem ${yesSize * 1.5}rem`;
+        });
+
+        // Event: Klik YES
+        yesBtn.addEventListener('click', () => {
+            // Hujan Not Balok
+            for(let i = 0; i < 30; i++) {
+                createNote();
+            }
+            alert("Yeay! Asik kan menari! 💃🕺🎵");
+            question.innerText = "Mantap! Gaspol! 🎶🔥";
+            noBtn.style.display = 'none';
+        });
+
+        // Fungsi bikin not musik jatuh
+        function createNote() {
+            const note = document.createElement('div');
+            note.classList.add('music-note');
+            note.innerHTML = '<i class="fa fa-music"></i>';
+            note.style.left = Math.random() * 100 + "vw";
+            note.style.animationDuration = Math.random() * 2 + 3 + "s";
+            note.style.fontSize = Math.random() * 20 + 15 + "px";
+            
+            document.body.appendChild(note);
+            setTimeout(() => { note.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
